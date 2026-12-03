@@ -163,6 +163,20 @@ body { font-family: 'Work Sans', sans-serif; color: var(--ink); }
 .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
 .theme-name { font-size: 12.5px; color: var(--ink); font-weight: 500; }
 .theme-check { position: absolute; top: 10px; right: 10px; color: var(--forest); }
+
+/* Desktop dashboard (PC only, >= 1000px): wider card, multi-column tabs. Bottom nav kept. */
+@media (min-width: 1000px) {
+  .app-shell { max-width: 1120px; }
+  .fab { right: max(20px, calc(50% - 560px + 20px)); }
+  .app-main { padding-left: 24px; padding-right: 24px; }
+  .tab-panel { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  .tab-panel > .month-switcher, .tab-panel > .hero-card, .tab-panel > .ghost-btn, .tab-panel > .sync-status, .tab-panel > .project-grid, .tab-panel > .hint-line { grid-column: 1 / -1; }
+  .tab-panel > .card.stat-grid { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  .tab-panel > .project-grid { grid-template-columns: repeat(3, 1fr); }
+  .tab-panel > .budget-moves { grid-column: 1; grid-row: 3 / span 3; }
+  .tab-panel > .budget-goal { grid-column: 2; grid-row: 3; }
+  .tab-panel > .budget-split { grid-column: 2; grid-row: 4; }
+}
 </style>
 </head>
 <body>
@@ -1098,7 +1112,7 @@ function BudgetTab({ data, updateMonth, mKey, setMKey, categories, addExpenseGlo
         )}
       </div>
 
-      <div className="card">
+      <div className="card budget-goal">
         <div className="card-title">Objectif d'épargne</div>
         {editGoal ? (
           <div className="inline-edit" style={{ marginBottom: 10 }}>
@@ -1124,7 +1138,7 @@ function BudgetTab({ data, updateMonth, mKey, setMKey, categories, addExpenseGlo
       </div>
 
       {byGroup.length > 0 && (
-        <div className="card">
+        <div className="card budget-split">
           <div className="card-title">Répartition</div>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <SimplePie data={byGroup} />
@@ -1141,7 +1155,7 @@ function BudgetTab({ data, updateMonth, mKey, setMKey, categories, addExpenseGlo
         </div>
       )}
 
-      <div className="card">
+      <div className="card budget-moves">
         <div className="card-title">Mouvements</div>
         <div className="hint-line">Touche un mouvement pour le modifier.</div>
         {movements.length === 0 ? (
